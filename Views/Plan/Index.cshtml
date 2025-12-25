@@ -1,0 +1,29 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@model IEnumerable<GymManagement.Models.MembershipPlan>
+@{
+    ViewData["Title"] = "Plans";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Membership Plans</h2>
+    <a class="btn btn-success" asp-action="Create">Create Plan</a>
+</div>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark"><tr><th>#</th><th>Name</th><th>Duration (months)</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.PlanID</td>
+                <td>@p.PlanName</td>
+                <td>@p.DurationMonths</td>
+                <td>@p.Price</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.PlanID">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@p.PlanID">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,80 @@
+﻿@model GymManagement.Models.ViewModel.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6>Total Members</h6>
+                <h3>@Model.TotalMembers</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6>Active Subscriptions</h6>
+                <h3 class="text-success">@Model.ActiveSubscriptions</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6>Expiring (7 Days)</h6>
+                <h3 class="text-warning">@Model.ExpiringIn7Days</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6>Revenue (This Month)</h6>
+                <h3 class="text-primary">₹@Model.MonthlyRevenue</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5>New Members (Last 6 Months)</h5>
+            <canvas id="membersChart"></canvas>
+        </div>
+    </div>
+
+
+</div>
+
+@if (Model.ExpiringIn7Days > 0)
+{
+    <div class="alert alert-warning">
+        ⚠️ @Model.ExpiringIn7Days memberships are expiring in the next 7 days.
+    </div>
+}
+
+
+<script>
+    const ctx = document.getElementById('membersChart');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.Months)),
+            datasets: [{
+                label: 'New Members',
+                data: @Html.Raw(Json.Serialize(Model.MonthlyNewMembers)),
+                fill: false,
+                tension: 0.4
+            }]
+        }
+    });
+</script>
+

@@ -1,0 +1,125 @@
+{
+  "Version": 1,
+  "Hash": "7e2m09SGQ+T0cfNBBzyNn+s1Xzr1pjj7csjCIrXaDKM=",
+  "Source": "GymManagement",
+  "BasePath": "_content/GymManagement",
+  "Mode": "Default",
+  "ManifestType": "Publish",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "GymManagement\\wwwroot",
+      "Source": "GymManagement",
+      "ContentRoot": "C:\\Users\\lenovo\\Downloads\\GymManagementSolution\\GymManagementSolution\\wwwroot\\",
+      "BasePath": "_content/GymManagement",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\lenovo\\Downloads\\GymManagementSolution\\GymManagementSolution\\wwwroot\\css\\site.css",
+      "SourceId": "GymManagement",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\lenovo\\Downloads\\GymManagementSolution\\GymManagementSolution\\wwwroot\\",
+      "BasePath": "_content/GymManagement",
+      "RelativePath": "css/site#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "k6eiqy3rst",
+      "Integrity": "tNWQKjYkXkzSEIBcMCL4KQSEKYseEsj/Rii1FOv62Xg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "css/site.css",
+      "AssetFile": "C:\\Users\\lenovo\\Downloads\\GymManagementSolution\\GymManagementSolution\\wwwroot\\css\\site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1966"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tNWQKjYkXkzSEIBcMCL4KQSEKYseEsj/Rii1FOv62Xg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 16 Dec 2025 11:52:53 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-tNWQKjYkXkzSEIBcMCL4KQSEKYseEsj/Rii1FOv62Xg="
+        }
+      ]
+    },
+    {
+      "Route": "css/site.k6eiqy3rst.css",
+      "AssetFile": "C:\\Users\\lenovo\\Downloads\\GymManagementSolution\\GymManagementSolution\\wwwroot\\css\\site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1966"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tNWQKjYkXkzSEIBcMCL4KQSEKYseEsj/Rii1FOv62Xg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 16 Dec 2025 11:52:53 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "k6eiqy3rst"
+        },
+        {
+          "Name": "label",
+          "Value": "css/site.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-tNWQKjYkXkzSEIBcMCL4KQSEKYseEsj/Rii1FOv62Xg="
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers;
+
+@model IEnumerable<GymManagement.Models.MemberMembership>
+
+@{
+    ViewData["Title"] = "Subscriptions";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Member Subscriptions</h2>
+    <a asp-controller="MemberMembership" asp-action="Create" class="btn btn-success">Add Subscription</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Member</th>
+            <th>Plan</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Amount Paid</th>
+            <th>Payment Date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.GymMember.FirstName</td>
+                <td>@s.MembershipPlan.PlanName</td>
+                <td>@s.StartDate.ToString("dd-MMM-yyyy")</td>
+                <td>@s.EndDate.ToString("dd-MMM-yyyy")</td>
+                <td>@s.AmountPaid</td>
+                <td>@s.PaymentDate.ToString("dd-MMM-yyyy")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@s.MemberMembershipID" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@s.MemberMembershipID" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this subscription?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

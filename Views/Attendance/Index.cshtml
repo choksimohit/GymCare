@@ -1,0 +1,59 @@
+﻿@model IEnumerable<GymManagement.Models.Attendance>
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<h3 class="mb-3">Today’s Attendance</h3>
+
+<form asp-action="CheckIn" method="post" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <select name="memberId" class="form-select" required>
+            <option value="">-- Select Member --</option>
+            @foreach (var m in ViewBag.Members)
+            {
+                <option value="@m.MemberID">@m.FirstName</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-success">
+            Check In
+        </button>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Member</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Member.FirstName @item.Member.LastName </td>
+                <td>@item.CheckIn.ToString("dd-MMM-yyyy hh:mm tt")</td>
+                <td>
+                    @(item.CheckOut == null
+                        ? "—"
+                        : item.CheckOut.Value.ToString("dd-MMM-yyyy hh:mm tt"))
+                </td>
+                <td>
+                    @if (item.CheckOut == null)
+                    {
+                        <form asp-action="CheckOut" method="post">
+                            <input type="hidden" name="id" value="@item.AttendanceID" />
+                            <button class="btn btn-sm btn-warning">
+                                Check Out
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
